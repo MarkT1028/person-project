@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>MFA Verification</h2>
+  <p>Enter the 6-digit code from your authenticator app.</p>
+  <form method="post">
+    {{ form.csrf_token }}
+    <label for="token">Token</label>
+    {{ form.token(size=6) }}
+    <div style="margin-top:1rem">
+      {{ form.submit() }}
+    </div>
+  </form>
+{% endblock %}

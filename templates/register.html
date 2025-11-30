@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Register</h2>
+  <form method="post">
+    {{ form.csrf_token }}
+    <label for="username">Username</label>
+    {{ form.username(size=32) }}
+    <label for="email">Email (optional)</label>
+    {{ form.email(size=48) }}
+    <label for="password">Password</label>
+    {{ form.password(size=32) }}
+    <label for="confirm">Confirm Password</label>
+    {{ form.confirm(size=32) }}
+    <div style="margin-top:1rem">
+      {{ form.submit() }}
+    </div>
+  </form>
+  <p>Password must be at least 12 characters.</p>
+{% endblock %}
